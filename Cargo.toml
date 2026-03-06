@@ -1,0 +1,42 @@
+[package]
+name = "macos-focus"
+version = "0.0.1"
+edition = "2021"
+description = "A Rust API for controlling macOS Focus Mode and Do Not Disturb"
+authors = ["Eugene Hauptmann"]
+license = "MIT"
+repository = "https://github.com/eugenehp/macos-focus"
+keywords = ["macos", "focus", "do-not-disturb", "notification", "productivity"]
+categories = ["os::macos-apis"]
+readme = "README.md"
+
+[lib]
+name = "macos_focus"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "1.0"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# macOS-specific: Darwin FFI + UUID generation for assertion records
+libc = "0.2"
+uuid = { version = "1", features = ["v4"] }
+
+[[example]]
+name = "enable_dnd"
+path = "examples/enable_dnd.rs"
+
+[[example]]
+name = "toggle_focus"
+path = "examples/toggle_focus.rs"
+
+[[example]]
+name = "list_modes"
+path = "examples/list_modes.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
